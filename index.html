@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Zavod Coffee, демо сайта</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Демо нового сайта московской обжарки Zavod Coffee: каталог, опт и личный кабинет.">
+<meta property="og:title" content="Zavod Coffee, демо сайта">
+<meta property="og:description" content="Кофе с завода: каталог, опт и личный кабинет.">
+<meta property="og:url" content="https://ilyakasharokov.github.io/zavod-coffee-demo/">
+<meta property="og:image" content="https://ilyakasharokov.github.io/zavod-coffee-demo/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FF4D00">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23FF4D00' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23fff' d='M7 6h18v5L14 21h11v5H7v-5l11-10H7z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{color-scheme:light;--o:#FF4D00;--k:#121212;--g:#EFEFEF;--s:#D9DADA;--px:clamp(20px,4.4vw,64px);--py:clamp(56px,7vw,104px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--g);color:var(--k);font:17px/1.5 Sans,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:Zavod,Impact,sans-serif;font-weight:400;text-transform:uppercase;margin:0;line-height:1}
+h2{font-size:clamp(104px,13vw,190px)}h3{font-size:22px;line-height:1.2;font-weight:600;margin:0}p{margin:0}
+.w{display:inline-block}.mono{font-family:Mono,monospace;font-weight:500;font-size:15px}
+section,header,footer{padding-inline:var(--px)}
+a{color:inherit}button,input,select,textarea{font:inherit;color:inherit;border-radius:0}
+button,.btn{border:0;cursor:pointer;background:var(--k);color:#fff;font-weight:600;min-height:52px;padding:0 24px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.btn.o,button.o{background:var(--o);color:var(--k)}button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--k);outline-offset:3px}.dark :focus-visible{outline-color:#fff}
+.dark{background:var(--k);color:#fff}.or{background:var(--o)}[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.demo{background:#fff;padding:9px var(--px);font-size:14px;line-height:1.35;text-align:center}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;padding-block:18px}
+.top img{display:block;height:72px}.top>a:first-child{margin-right:auto}
+.top nav{display:flex;gap:26px}.top nav a{text-decoration:none;padding:12px 0}.top nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.top .btn,.top button{min-height:46px;font-family:Mono,monospace;font-weight:500;font-size:15px;padding:0 20px}
+@media(max-width:760px){.top{padding-block:14px 6px}.top img{height:62px}.top nav{order:3;width:100%;justify-content:space-between;gap:8px}.top .nm{display:none}}
+.hero{padding-bottom:clamp(28px,4vw,56px)}
+.hero h1{font-size:29.4vw;line-height:.98;color:#fff;padding-top:1.2vw}
+.form{display:grid;grid-template-columns:repeat(4,1fr);border:2px solid var(--k);background:var(--s);margin-top:clamp(20px,2.4vw,36px)}
+.form>*{padding:20px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.form>*+*{border-left:2px solid var(--k)}
+.form b{display:block;font-size:34px;line-height:1.2;font-weight:600}
+.form p{font-weight:500;line-height:1.4}
+.form a{font-weight:600;font-size:21px;text-decoration:none;transition:background .2s,color .2s}
+.form a svg{flex:none}.form a:nth-child(3){background:var(--k);color:#fff}.form a:nth-child(4){background:#fff}
+.form a:nth-child(3):hover{background:#fff;color:var(--k)}.form a:nth-child(4):hover{background:var(--k);color:#fff}
+@media(max-width:1080px){.form{grid-template-columns:1fr 1fr}.form>:nth-child(3){border-left:0}.form>:nth-child(n+3){border-top:2px solid var(--k)}}
+@media(max-width:760px){.hero h1{font-size:48vw}.form{grid-template-columns:1fr}.form>*+*{border-left:0;border-top:2px solid var(--k)}}
+</style>
+<div class="demo">Демо нового сайта. Заказы и заявки отсюда не отправляются.</div>
+
+<main id="home">
+<div class="or">
+<header class="top">
+<a href="#home" aria-label="Zavod Coffee, на главную"><img src="logo.png" alt=""></a>
+<nav class="mono"><a href="#catalog">Каталог</a><a href="#roast">Как жарим</a><a href="#opt">Опт</a><a href="#pass">Пропуск</a><a href="#lk">Кабинет</a></nav>
+<button type="button" class="open">Корзина <span class="n" style="margin-left:8px">0</span></button>
+</header>
+<section class="hero">
+<h1><span class="w">Кофе&nbsp;</span><span class="w">с&nbsp;завода</span></h1>
+<div class="form">
+<div class="mono"><span>Обжарим<b id="d1"></b></span><span>Отправим<b id="d2"></b></span></div>
+<div><p>Жарим каждый день и отправляем, пока зерно свежее. Без посредников и долгого склада.</p></div>
+<a href="#opt">Кофе для бизнеса<svg aria-hidden="true" width="26" height="26" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 11h15M12 5l6 6-6 6"/></svg></a>
+<a href="#catalog">Кофе для дома<svg aria-hidden="true" width="26" height="26" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 3v15M5 12l6 6 6-6"/></svg></a>
+</div>
+</section>
+</div>
+
+<style>
+#catalog{padding-block:var(--py)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 40px;padding-bottom:32px}
+.sw{display:flex;background:#fff;padding:5px}.sw button{background:none;color:var(--k);min-height:46px;padding:0 20px}.sw button[aria-pressed=true]{background:var(--k);color:#fff}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);border:2px solid var(--k);background:var(--k);gap:2px}
+.card{background:#fff;padding:20px;display:flex;flex-direction:column}
+.pic{position:relative;height:330px;display:flex;justify-content:center;margin-bottom:22px}
+.pic b{display:block;font-size:46px;line-height:1;font-weight:600}.pic span{position:absolute;left:0;top:0;font-size:14px}
+.pic img{height:100%;transform:rotate(var(--r)) translateX(38px);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.card:hover img{transform:rotate(0) translateX(38px) translateY(-8px)}
+.sc{display:flex;justify-content:space-between;align-items:center;font-size:14px;margin-top:7px}
+.sc i{display:flex;gap:3px}.sc u{width:9px;height:9px;border:1px solid var(--k)}.sc u.f{background:var(--k)}
+.buy{border-top:2px solid var(--k);margin-top:20px;padding-top:18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.buy strong{display:block;font-size:25px;line-height:1.1;font-weight:600;white-space:nowrap}.buy .p2{font-size:17px}
+.st{display:flex;align-items:center;background:var(--g)}.st button{background:none;color:var(--k);width:44px;padding:0;font-size:24px}.st output{min-width:54px;text-align:center;font-weight:600;white-space:nowrap}
+.sum{padding:22px 28px;display:flex;flex-wrap:wrap;gap:14px 24px;justify-content:space-between;align-items:center;font-size:20px;font-weight:500}
+.sum .btn{font-size:17px}
+@media(max-width:1180px){.cards{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){#catalog{padding-inline:0}.head{padding-inline:var(--px)}.cards{display:flex;gap:0;border-inline:0;overflow-x:auto;scroll-snap-type:x mandatory;background:none}.card{flex:0 0 80vw;scroll-snap-align:center;border-right:2px solid var(--k)}}
+</style>
+<section id="catalog">
+<div class="head"><h2>Что в&nbsp;печи</h2>
+<div class="sw"><button type="button" id="mh" aria-pressed="true">Для дома</button><button type="button" id="mb" aria-pressed="false">Для бизнеса</button></div></div>
+<div class="cards" id="cards" tabindex="0" aria-label="Сорта кофе"></div>
+<div class="sum dark" id="sum" hidden><span id="sumt" aria-live="polite"></span><a class="btn o" href="#opt-form">Отправить менеджеру</a></div>
+</section>
+
+<style>
+#roast{padding-block:var(--py)}
+.duo{display:flex;flex-wrap:wrap;align-items:flex-end;gap:20px clamp(28px,5vw,80px);padding-bottom:36px}
+.duo h2{font-size:clamp(140px,21vw,300px);flex:999 1 min-content}.duo p{flex:1 1 290px;max-width:440px;font-size:20px;line-height:1.45}
+.wall{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.wall figure{margin:0;position:relative;aspect-ratio:4/5;overflow:hidden}.wall .xl{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+.wall img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.wall figcaption{position:absolute;left:0;bottom:0;background:var(--k);color:#fff;padding:7px 12px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 40px;padding-top:36px}.three h3{font-size:24px;margin-bottom:6px}.three p{color:#C9CAC3}
+.off{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);column-gap:clamp(28px,4vw,64px);padding-block:0;padding-right:0}
+.offt{padding-block:clamp(28px,3vw,48px) clamp(36px,4vw,60px);align-self:center}.off .big{font-size:44vw;color:#fff;line-height:.98;margin-left:-.02em;white-space:nowrap}
+.offr{display:grid;grid-template-columns:1fr 1fr;gap:20px 32px;align-items:start;border-top:2px solid var(--k);padding-top:22px;margin-top:8px}.off h3{font-size:clamp(26px,2.7vw,44px);line-height:1.1}.off p{font-size:clamp(17px,1.35vw,21px);margin:0 0 20px}
+.offp{position:relative;min-height:100%}.offp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media(max-width:1000px){.offr{grid-template-columns:1fr}}
+@media(max-width:760px){.off{grid-template-columns:1fr;padding-right:var(--px)}.off .big{font-size:82vw}.offp{min-height:0;aspect-ratio:1;margin-inline:calc(var(--px)*-1)}}
+#pass{padding-block:var(--py);display:flex;flex-wrap:wrap;align-items:center;gap:52px clamp(40px,6vw,96px)}
+#pass>div:first-child{flex:1 1 340px}#pass h2{font-size:clamp(120px,15vw,216px);line-height:1.02}#pass p{font-size:20px;max-width:480px;margin:18px 0 24px}
+.id{flex:1 1 320px;max-width:580px;background:var(--s);border:2px solid var(--k);padding:clamp(20px,3vw,30px);transform:rotate(-2.5deg)}
+.id .big{font-size:92px;line-height:.95}.row{display:flex;justify-content:space-between;gap:16px}
+.id .row b{display:block;font-size:26px;font-weight:600}.sq{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(4px,1vw,8px);padding:10px 0 24px}
+.sq i{aspect-ratio:1;border:2px solid var(--k);transition:background .25s}.sq i.f{background:var(--k)}.sq i.new{background:var(--o)}
+@media(max-width:760px){.wall{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--px)*-1);padding-inline:var(--px);scroll-padding-inline:var(--px)}.wall figure,.wall .xl{flex:0 0 76%;aspect-ratio:4/5;scroll-snap-align:start}.three{grid-template-columns:1fr}}
+</style>
+<section id="roast" class="dark">
+<div class="duo"><h2><span class="w">Заходите&nbsp;</span><span class="w" style="color:var(--o)">в&nbsp;цех</span></h2>
+<p>Производство в Москве, и нам есть что показать: ростеры, фасовку и людей, которые отвечают за вкус вашей чашки.</p></div>
+<div class="wall" tabindex="0" role="group" aria-label="Фотографии из цеха">
+<figure class="xl"><img src="p-pour.webp" alt="Обжаренное зерно сыплется из ростера в охладитель" width="893" height="1242" loading="lazy"><figcaption class="mono">Зерно выходит из ростера</figcaption></figure>
+<figure><img src="p-green.webp" alt="Совок с зелёным зерном над мешком" width="893" height="1242" loading="lazy"><figcaption class="mono">Зелёное зерно</figcaption></figure>
+<figure><img src="p-roaster.webp" style="object-position:top" alt="Ростер под вывеской «Цех обжарки»" width="893" height="1242" loading="lazy"><figcaption class="mono">Цех обжарки</figcaption></figure>
+<figure><img src="p-cup.webp" alt="Горячая вода льётся в чашку с молотым кофе" width="893" height="1242" loading="lazy"><figcaption class="mono">Каппинг</figcaption></figure>
+<figure><img src="p-seal.webp" alt="Руки в чёрных перчатках запаивают оранжевую пачку" width="893" height="1242" loading="lazy"><figcaption class="mono">Запайка</figcaption></figure>
+</div>
+<div class="three">
+<div><h3>Жарим каждый день</h3><p>Под заказ, а не на склад. Сразу видно, когда обжарим и отправим.</p></div>
+<div><h3>Проверяем пять раз</h3><p>Пять контрольных точек на каждой обжарке, чтобы партии не отличались.</p></div>
+<div><h3>Пробуем каждую неделю</h3><p>Собираемся на каппинг и честно ругаем то, что можно сделать лучше.</p></div>
+</div>
+</section>
+
+<section class="or off"><div class="offt"><div class="big">−30%</div>
+<div class="offr"><h3>На первый оптовый заказ</h3><div><p>Подберём зерно под вашу кофемашину, пришлём образцы и научим бариста с ним работать.</p><a class="btn" href="#opt">Посмотреть условия опта</a></div></div></div>
+<div class="offp"><img src="p-giesen.webp" alt="Пачка Zavod Coffee в руке на фоне ростера" width="893" height="1242" loading="lazy"></div></section>
+
+<section id="pass"><div><h2>Заводской<br>пропуск</h2><p id="ptxt" aria-live="polite">Каждый заказ закрывает смену. Закрыли десять смен, и скидка остаётся с вами навсегда.</p><div style="display:flex;flex-wrap:wrap;gap:10px"><button type="button" id="shift">Закрыть смену</button><a class="btn o" href="#lk">Мой кабинет</a></div></div>
+<div class="id mono"><div class="row"><span class="big">Zavod<br>coffee</span><span style="text-align:right">Закрыто смен<b id="pn"></b></span></div>
+<div style="padding-top:36px">Смены</div><div class="sq" id="sq"></div><div class="row"><span>Гость завода</span><span>№ 0001</span></div></div></section>
+</main>
+
+<style>
+#opt .hero h1{font-size:24.8vw;padding-top:1.2vw}
+.oh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px 48px;padding-top:32px}.oh>div:first-child{flex:1 1 360px;max-width:760px}.oh>div>img{width:100%;height:auto;margin-top:32px}.oh p{max-width:640px;font-size:clamp(20px,1.8vw,25px);line-height:1.4}
+.cond{display:flex;flex-direction:column;flex:1 1 330px;max-width:480px;background:var(--s);color:var(--k);padding:24px 26px}
+.cond div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:2px solid var(--k)}.cond dl{margin:14px 0 24px;flex:1;display:flex;flex-direction:column}.cond dl div{flex:1;align-items:center}.cond dd{margin:0;font-weight:600;text-align:right;flex:none}
+#opt-who,#opt-how,#opt-team{padding-block:var(--py)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;padding:28px 0 22px}.tabs button{background:none;color:var(--k);border:2px solid var(--k);padding:0 18px}.tabs button[aria-pressed=true]{background:var(--k);color:#fff}
+.who{display:flex;flex-wrap:wrap;align-items:center;gap:28px 64px;padding:clamp(24px,4vw,56px)}
+.who>div{flex:1 1 300px}.who h3{font-size:clamp(28px,3.4vw,48px);line-height:1.1}.who p{font-size:20px;margin:16px 0 22px;max-width:560px}.who li{padding:12px 0;border-top:2px solid var(--k);font-size:18px;font-weight:500}
+ul,ol{margin:0;padding:0;list-style:none}.who img{flex:1 1 300px;max-width:480px;min-width:0;height:auto;aspect-ratio:4/5;object-fit:cover;margin-left:auto}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:28px 24px;padding-top:32px}.steps .big{font-size:170px;line-height:.95;color:var(--o)}.steps h3{margin:14px 0 6px}
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.team h3{margin-top:14px}
+.team img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}.team h3{font-size:clamp(20px,2vw,28px)}
+#opt-form{padding-block:var(--py);display:flex;flex-wrap:wrap;gap:36px clamp(32px,5vw,80px);align-items:flex-start}
+#opt-form>div:first-child{flex:1 1 360px}#opt-form h2{font-size:clamp(150px,21vw,300px);color:#fff}#opt-form p.l{font-size:21px;line-height:1.4;max-width:460px;margin-top:20px}
+.box{flex:1 1 320px;max-width:580px;background:#fff;padding:clamp(22px,3vw,36px)}.box form{display:grid;gap:18px}
+.box label{display:grid;gap:6px;font-weight:600}.box input,.box select,.box textarea{border:2px solid var(--k);min-height:52px;padding:12px 14px;width:100%;background:#fff;font-weight:400;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.err{color:#B32600;font-weight:500}
+@media(max-width:1000px){.team{grid-template-columns:1fr 1fr}.steps{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}}
+@media(max-width:760px){#opt .hero h1{font-size:47vw}.steps{grid-template-columns:1fr}.steps li{display:grid;grid-template-columns:86px 1fr;column-gap:12px}.steps .big{grid-row:span 2;font-size:128px}.steps h3{align-self:end}.team{gap:12px 12px}.two{grid-template-columns:1fr}#opt-team .head{padding-inline:0}}
+footer{padding-block:52px 36px}footer .big{font-size:19vw;line-height:.96;white-space:nowrap;color:var(--o)}
+footer .mono{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;padding-top:26px}footer a{display:inline-block;padding:10px 0;margin-right:26px}
+</style>
+<main id="opt" hidden>
+<div class="dark">
+<header class="top">
+<a href="#home" aria-label="Zavod Coffee, на главную"><img src="logo.png" alt=""></a>
+<nav class="mono"><a href="#opt-who">Кому</a><a href="#opt-how">Как&nbsp;работаем</a><a class="nm" href="#opt-team">Команда</a><a href="#home">Для&nbsp;дома</a><a href="#lk-opt">Кабинет</a></nav>
+<a class="btn o" href="#opt-form">Получить прайс</a>
+</header>
+<section class="hero"><h1><span class="w">Ваш цех&nbsp;</span><span class="w" style="color:var(--o)">обжарки</span></h1>
+<div class="oh"><div><p>Вы варите кофе и встречаете гостей. Мы жарим, проверяем и привозим, чтобы вкус не менялся от партии к партии.</p><img src="p-store.webp" alt="Склад Zavod Coffee, коробки с кофе готовы к отправке" width="893" height="600"></div>
+<div class="cond"><h3>Условия</h3><dl><div><dt>Первый заказ</dt><dd>−30%</dd></div><div><dt>Скидка дальше</dt><dd>зависит от объёма</dd></div><div><dt>Образцы</dt><dd>пришлём на пробу</dd></div><div><dt>Доставка в офис по Москве</dt><dd>бесплатно</dd></div><div><dt>Кофе под вашим брендом</dt><dd>за 10 дней</dd></div></dl><a class="btn" href="#opt-form">Обсудить поставку</a></div></div></section>
+</div>
+<section id="opt-who"><h2>Кому жарим</h2><div class="tabs" id="tabs"></div>
+<div class="who or"><div aria-live="polite"><h3 id="wt"></h3><p id="wp"></p><ul id="wl"></ul></div><img id="wi" src="p-grind.webp" alt="" width="893" height="1150" loading="lazy"></div></section>
+<section id="opt-how" style="background:#fff"><h2>От звонка до&nbsp;чашки</h2><ol class="steps">
+<li><div class="big">1</div><h3>Заявка</h3><p>Рассказываете, что за место и сколько кофе уходит.</p></li>
+<li><div class="big">2</div><h3>Подбор</h3><p>Предлагаем сорта под вашу машину, меню и бюджет.</p></li>
+<li><div class="big">3</div><h3>Образцы</h3><p>Пробуете у себя или встречаетесь с нами.</p></li>
+<li><div class="big">4</div><h3>Обжарка</h3><p>Жарим вашу партию под заказ и проверяем её на вкус.</p></li>
+<li><div class="big">5</div><h3>Доставка</h3><p>Привозим и дальше повторяем по графику.</p></li></ol></section>
+<section id="opt-team"><div class="head"><h2>Ваша смена</h2><p style="max-width:430px;font-size:19px">Не горячая линия, а живые люди. Через их руки проходит каждая ваша пачка.</p></div>
+<div class="team">
+<div><img src="p-t-roast.webp" alt="Мужчина следит за обжаркой у ростера" width="743" height="930" loading="lazy"><h3>Жарят</h3><p>Следят за каждой партией у ростера</p></div>
+<div><img src="p-t-taste.webp" alt="Девушка пробует кофе с ложки на каппинге" width="800" height="980" loading="lazy"><h3>Пробуют</h3><p>Каждую неделю собираются на каппинг</p></div>
+<div><img src="p-t-pack.webp" alt="Женщина в перчатках держит пачку кофе у линии" width="800" height="1000" loading="lazy"><h3>Фасуют</h3><p>Пачки 250 г и 1 кг, дрип-пакеты</p></div>
+<div><img src="p-t-box.webp" alt="Парень обнимает коробку с пачками кофе" width="860" height="1075" loading="lazy"><h3>Собирают</h3><p>И немного скучают по вашему заказу</p></div>
+</div></section>
+<section id="opt-form" class="or"><div><h2>Запустим<br>поставку</h2><p class="l">Пришлём прайс и предложим образцы. Если удобнее голосом, звоните: <a href="tel:+74996476734" style="font-weight:600;white-space:nowrap">+7 (499) 647-67-34</a></p></div>
+<div class="box"><form id="of" novalidate>
+<label for="fn">Как вас зовут<input id="fn" name="name" autocomplete="name"></label>
+<label for="ft">Телефон<input id="ft" name="tel" type="tel" autocomplete="tel"></label>
+<div class="two"><label for="fw">Что у вас<select id="fw"><option>Кофейня</option><option>Ресторан или отель</option><option>Офис</option><option>Магазин</option><option>Свой бренд кофе</option></select></label>
+<label for="fk">Кофе в месяц<select id="fk"><option>Пока не знаю</option><option>До 20 кг</option><option>20–100 кг</option><option>Больше 100 кг</option></select></label></div>
+<label for="fl">Какие сорта интересны<textarea id="fl" rows="4" placeholder="Например: Эспрессо №5, 10 кг"></textarea></label>
+<div class="err" id="fe" role="alert" hidden></div>
+<button type="submit" style="min-height:60px;font-size:19px">Получить прайс</button>
+</form><div id="ok" role="status" hidden><h3 style="font-size:32px">Так заявка попадёт к менеджеру</h3><p style="margin:14px 0 22px;font-size:19px">Это демо, поэтому сейчас ничего не отправлено. В рабочей версии данные придут на почту, в Telegram или CRM.</p><button type="button" id="again">Вернуться к форме</button></div></div></section>
+</main>
+
+<style>
+.lh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 40px;padding-bottom:clamp(28px,3vw,44px)}
+.lh h1{font-size:clamp(150px,27vw,520px);color:#fff}.lh .sw{margin-bottom:14px}
+.lg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;padding-top:20px}
+.lg>div{padding:clamp(22px,2.8vw,40px)}.lg h2{font-size:clamp(76px,8vw,124px)}
+.lt{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:8px 24px}
+.sg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:28px 0 24px}.sg li{border-top:14px solid #3A3A37;padding-top:10px;color:#C9CAC3;font-size:16px;line-height:1.3}.sg li.f{border-color:var(--o);color:#fff;font-weight:600}
+.dl{margin:22px 0}.dl li{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:10px 0;border-top:2px solid #3A3A37;font-size:18px;font-weight:500}.dl .st{color:var(--k)}
+.ps{background:var(--s);display:flex;flex-direction:column}.ps .sq{padding:24px 0}.ps p{font-size:18px;margin-top:auto}
+.dc li{border-top:2px solid var(--k)}.dc button{background:none;color:var(--k);width:100%;padding:0;justify-content:space-between;font-weight:500;text-align:left;min-height:54px}.dc button:hover{text-decoration:underline;text-underline-offset:5px}
+.lo{padding-block:var(--py)}.lo h2{padding-bottom:24px}.lo ol{border-bottom:2px solid var(--k)}
+.lo li{display:grid;grid-template-columns:150px 1fr auto auto;gap:8px 32px;align-items:center;border-top:2px solid var(--k);padding:18px 0;font-size:18px}.lo li strong{font-weight:600}.lo b{font-size:22px;font-weight:600;white-space:nowrap}
+.nt{min-height:26px;font-weight:500;padding-top:16px}
+@media(max-width:900px){.lg{grid-template-columns:1fr}.lo li{grid-template-columns:1fr auto}.lo li>:nth-child(2){grid-column:1/-1;grid-row:2}.lo li button{grid-column:1/-1}}
+@media(max-width:760px){.lh h1{font-size:38vw}.lg{gap:12px;padding-inline:0;padding-top:0}.lg>div{padding:28px var(--px)}.sg li{font-size:14px}.sw.lw{width:100%}.lw button{flex:1}}
+</style>
+<main id="lk" hidden>
+<div class="or">
+<header class="top">
+<a href="#home" aria-label="Zavod Coffee, на главную"><img src="logo.png" alt=""></a>
+<nav class="mono"><a href="#catalog">Каталог</a><a href="#opt">Опт</a><a href="#lk-orders">Мои заказы</a></nav>
+<button type="button" class="open">Корзина <span class="n" style="margin-left:8px">0</span></button>
+</header>
+<section class="lh"><h1>Проходная</h1><div class="sw lw"><button type="button" id="lh">Для дома</button><button type="button" id="lb">Для бизнеса</button></div></section>
+</div>
+<section class="lg" id="lg"></section>
+<section class="lo" id="lk-orders"><h2 id="lot"></h2><ol id="lol"></ol><p class="nt" id="ln" role="status"></p></section>
+</main>
+
+<footer class="dark"><div class="big">Fine coffee production</div>
+<div class="mono"><span style="padding:10px 0">Zavod Coffee, Москва</span><span><a href="tel:+74996476734">+7 (499) 647-67-34</a><a href="https://t.me/zavodcoffeeru">Telegram</a><a href="https://vk.com/zavod.coffee">ВКонтакте</a></span></div></footer>
+
+<style>
+dialog{border:0;padding:0;margin:0 0 0 auto;width:min(460px,100vw);max-width:none;height:100dvh;max-height:none;background:#fff;color:var(--k)}
+dialog::backdrop{background:rgba(18,18,18,.6)}dialog[open]{animation:in .28s cubic-bezier(.2,.8,.2,1)}@keyframes in{from{transform:translateX(60px);opacity:0}}
+#cf{flex:1;overflow-y:auto;margin-block:14px;padding:4px;display:grid;gap:16px;align-content:start}#cf label{display:grid;gap:6px;font-weight:600}#cf input,#cf textarea{border:2px solid var(--k);min-height:52px;padding:12px 14px;width:100%;background:#fff;font-weight:400;resize:vertical}#cf input[aria-invalid=true]{border-color:#B32600}
+.back{background:none;color:var(--k);padding:0;justify-content:flex-start;text-decoration:underline;text-underline-offset:5px}
+.dr{display:flex;flex-direction:column;height:100%;padding:22px 24px}.dr .row{align-items:center}.dr h2{font-size:104px}
+#ci{flex:1;overflow-y:auto;margin-block:14px}.ln{display:grid;grid-template-columns:52px 1fr auto;gap:14px;align-items:center;padding:16px 0;border-top:2px solid var(--k)}.ln img{width:52px}.ln strong{display:block;font-weight:600;line-height:1.25}
+</style>
+<dialog id="cart" aria-labelledby="ch"><div class="dr"><div class="row"><h2 id="ch">Корзина</h2><button type="button" id="cx" aria-label="Закрыть корзину" style="width:52px;padding:0;font-size:26px">×</button></div><div id="ci"></div>
+<form id="cf" novalidate hidden>
+<label for="cn">Как вас зовут<input id="cn" autocomplete="name"></label>
+<label for="ct">Телефон<input id="ct" type="tel" autocomplete="tel"></label>
+<label for="ca">Адрес доставки<input id="ca" autocomplete="street-address" placeholder="Город, улица, дом, квартира"></label>
+<label for="cc">Комментарий, если нужен<textarea id="cc" rows="3"></textarea></label>
+<button type="submit" hidden></button>
+</form><p id="cm" role="status" style="padding-bottom:14px;font-weight:500"></p><div class="err" id="ce" role="alert" hidden></div><button type="button" class="back" id="cbk" hidden>Назад в корзину</button><button type="button" class="o" id="cb" style="min-height:62px;font-size:19px"></button></div></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i),C=[
+['ES','эспрессо','Эспрессо №5',2657,6,7,7,-4],['ES','эспрессо','Бразилия Родомуньо',2141,6,8,8,3],['ES','эспрессо','Гондурас Сан Маркос',3549,5,8,7,-2],['FL','фильтр','Кения КИИ',4801,9,8,7,5]];
+const rub=n=>n.toLocaleString('ru-RU')+' ₽';
+let S={biz:false,kg:[0,0,0,0],cart:[0,0,0,0]};
+try{const o=JSON.parse(localStorage.zavodDemo||'null');if(o&&o.kg&&o.cart)S=o}catch(e){}
+S.orders=S.orders||[];S.sh=S.sh??7;S.dl=S.dl||[10,5,0,0];S.okd=!!S.okd;
+const save=()=>{try{localStorage.zavodDemo=JSON.stringify(S)}catch(e){}};
+
+const day=(n,from)=>{const d=from?new Date(from):new Date();d.setDate(d.getDate()+n);return String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')};
+$('d1').textContent=day(1);$('d2').textContent=day(2);
+
+const sc=(l,n)=>`<div class="sc mono"><span>${l}</span><i role="img" aria-label="${n} из 10">${Array.from({length:10},(_,i)=>`<u class="${i<n?'f':''}"></u>`).join('')}</i></div>`;
+$('cards').innerHTML=C.map((c,i)=>`<article class="card" style="--r:${c[7]}deg"><div class="pic"><span class="mono"><b>${c[0]}</b>${c[1]}</span><img src="bag.webp" alt="" width="713" height="1485" style="width:auto"></div><h3>${c[2]}</h3><div style="margin-top:auto;padding-top:6px">${sc('Кислотность',c[4])+sc('Сладость',c[5])+sc('Плотность',c[6])}</div><div class="buy" data-h><span class="mono"><strong style="font-family:Sans">${rub(c[3])}</strong>за 1 кг</span><button type="button" class="o" data-add="${i}">В корзину</button></div><div class="buy" data-b hidden><span class="mono"><strong class="p2" style="font-family:Sans">По прайсу</strong>за 1 кг</span><div class="st"><button type="button" data-k="${i}" data-d="-5" aria-label="${c[2]}: убрать 5 кг">−</button><output id="k${i}"></output><button type="button" data-k="${i}" data-d="5" aria-label="${c[2]}: добавить 5 кг">+</button></div></div></article>`).join('');
+
+let step=0;
+const draw=()=>{
+ $('mh').setAttribute('aria-pressed',!S.biz);$('mb').setAttribute('aria-pressed',S.biz);
+ document.querySelectorAll('[data-h]').forEach(e=>e.hidden=S.biz);document.querySelectorAll('[data-b]').forEach(e=>e.hidden=!S.biz);
+ S.kg.forEach((v,i)=>$('k'+i).textContent=v+' кг');
+ const t=S.kg.reduce((a,b)=>a+b,0);$('sum').hidden=!S.biz;
+ $('sumt').textContent=t?`Ваш список. Сортов: ${S.kg.filter(v=>v).length}, всего ${t} кг`:'Наберите килограммы, и список уйдёт менеджеру';
+ const n=S.cart.reduce((a,b)=>a+b,0),s=S.cart.reduce((a,v,i)=>a+v*C[i][3],0);
+ document.querySelectorAll('.n').forEach(e=>e.textContent=n);
+ $('ci').innerHTML=n?S.cart.map((v,i)=>v?`<div class="ln"><img src="bag.webp" alt=""><div><strong>${C[i][2]}</strong><span class="mono">1 кг, ${rub(C[i][3])}</span></div><div class="st"><button type="button" data-c="${i}" data-d="-1" aria-label="${C[i][2]}: убрать пачку">−</button><output style="min-width:26px">${v}</output><button type="button" data-c="${i}" data-d="1" aria-label="${C[i][2]}: добавить пачку">+</button></div></div>`:'').join(''):'<p style="font-size:20px">Пока пусто. Начните с Эспрессо №5, это фирменная смесь.</p>';
+ if(step===2)$('ci').innerHTML=`<p style="font-size:20px">Заказ № ${S.orders[0].n} появился в кабинете, ${S.sh===10?'и все десять смен в пропуске закрыты':'и в пропуске закрылась ещё одна смена'}.</p><p style="margin-top:14px">Обжарим ${day(1)}, отправим ${day(2)}.</p>`;
+ $('ch').textContent=['Корзина','Доставка','Приняли'][step];$('ci').hidden=step===1;$('cf').hidden=$('cbk').hidden=step!==1;
+ $('cb').textContent=step===2?'Посмотреть в кабинете':!n?'Выбрать кофе':step?'Заказать за '+rub(s):'Оформить за '+rub(s);save()};
+const cart=()=>{step=0;$('cm').textContent='';$('ce').hidden=true;draw();if(!$('cart').open)$('cart').showModal()};
+const add=(k,i,d,m)=>{S[k][i]=Math.max(0,Math.min(m,S[k][i]+d));draw()};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.add){add('cart',+d.add,1,99);cart()}
+ else if(d.k){add('kg',+d.k,+d.d,500)}
+ else if(d.c){const i=d.c,x=d.d;add('cart',+i,+x,99);$('cm').textContent='';($('ci').querySelector(`[data-c="${i}"][data-d="${x}"]`)||$('cx')).focus()}
+ else if(b.classList.contains('open'))cart()});
+$('mh').onclick=()=>{S.biz=false;draw()};$('mb').onclick=()=>{S.biz=true;draw()};
+$('cx').onclick=()=>$('cart').close();$('cart').onclick=e=>{if(e.target===$('cart'))$('cart').close()};
+$('cbk').onclick=()=>{cart();$('cb').focus()};
+$('cb').onclick=()=>{
+ if(step===2){$('cart').close();location.hash='lk';go()}
+ else if(!S.cart.some(v=>v)){$('cart').close();location.hash='catalog';go()}
+ else if(step===1)$('cf').requestSubmit();
+ else{step=1;draw();$('cn').focus()}};
+$('cf').onsubmit=e=>{e.preventDefault();
+ const bad=!$('cn').value.trim()?['cn','Напишите, как к вам обращаться']:$('ct').value.replace(/\D/g,'').length<10?['ct','Проверьте телефон: не хватает цифр']:!$('ca').value.trim()?['ca','Укажите адрес доставки']:null;
+ ['cn','ct','ca'].forEach(i=>$(i).setAttribute('aria-invalid',!!bad&&bad[0]===i));
+ $('ce').hidden=!bad;if(bad){$('ce').textContent=bad[1];$(bad[0]).focus();return}
+ S.orders.unshift({n:1043+S.orders.length,t:Date.now(),items:S.cart.map((v,i)=>[i,v]).filter(x=>x[1])});
+ S.cart=[0,0,0,0];S.sh=Math.min(10,S.sh+1);$('cf').reset();step=2;draw();pass();if(!$('lk').hidden)lk();
+ $('cm').textContent='Это демо, на самом деле заказ никуда не отправлен.';$('cb').focus()};
+
+const pass=()=>{const sh=S.sh;$('pn').textContent=sh+' из 10';$('sq').innerHTML=Array.from({length:10},(_,i)=>`<i class="${i<sh?'f':''} ${i===sh-1&&sh>7?'new':''}"></i>`).join('');
+ $('ptxt').textContent=sh===10?'Десять смен закрыто. Теперь скидка ваша, приходите работать над чашкой почаще.':'Каждый заказ закрывает смену. Закрыли десять смен, и скидка остаётся с вами навсегда.';$('shift').textContent=sh===10?'Начать заново':'Закрыть смену'};
+$('shift').onclick=()=>{S.sh=S.sh===10?7:S.sh+1;save();pass()};pass();
+
+const W=[['Кофейня','Чтобы гость вернулся за тем же вкусом','Поможем собрать линейку: базовый эспрессо, зерно под молоко и что-нибудь яркое для фильтра.',['Подбор зерна под вашу машину и помол','Обучение бариста','Скидка зависит от объёма']],
+['Ресторан или отель','Чтобы кофе не проигрывал кухне','Подберём понятный вкус и настроим его так, чтобы чашка получалась одинаковой в любую смену.',['Аренда кофемашины с обслуживанием','Рецепты для команды','Поставки по графику']],
+['Офис','Чтобы на кухню шли с удовольствием','Выберем зерно под вашу кофемашину и привезём, не отвлекая офис-менеджера.',['Бесплатная доставка по Москве','Подбор под оборудование','Счёт и документы для бухгалтерии']],
+['Магазин','Чтобы пачку взяли с полки','Наша упаковка заметна издалека, а фасовки удобны для розницы.',['Маржа от 30%','Пачки 250 г и 1 кг, дрип-пакеты','Скидка зависит от объёма']],
+['Свой бренд','Чтобы на пачке было ваше имя','Соберём бленд, обжарим и упакуем в ваш дизайн.',['Запуск за 10 дней','Собственный рецепт бленда','Упаковка с вашим дизайном']]];
+const WI=[['p-grind.webp','Зерно из пачки насыпают в ладонь перед помолом'],['p-cup.webp','Горячая вода льётся в чашку с кофе'],['p-drip.webp','Коробки и дрип-пакеты Zavod Coffee'],['p-boxes.webp','Пачки 1 кг и 250 г на фирменных коробках'],['p-seal.webp','Пачку запаивают на линии']];
+$('tabs').innerHTML=W.map(w=>`<button type="button">${w[0]}</button>`).join('');
+const tab=i=>{[...$('tabs').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));$('wt').textContent=W[i][1];[$('wi').src,$('wi').alt]=WI[i];$('wp').textContent=W[i][2];$('wl').innerHTML=W[i][3].map(x=>`<li>${x}</li>`).join('')};
+[...$('tabs').children].forEach((b,i)=>b.onclick=()=>{tab(i);$('fw').selectedIndex=i});tab(0);
+
+$('of').onsubmit=e=>{e.preventDefault();const bad=!$('fn').value.trim()?['fn','Напишите, как к вам обращаться']:$('ft').value.replace(/\D/g,'').length<10?['ft','Проверьте телефон: не хватает цифр']:null;
+ $('fe').hidden=!bad;if(bad){$('fe').textContent=bad[1];$(bad[0]).focus();return}$('of').hidden=true;$('ok').hidden=false};
+$('again').onclick=()=>{$('ok').hidden=true;$('of').hidden=false;$('of').reset();auto=''};
+
+const OR=[[1042,-2,[[0,1],[3,1]]],[1017,-19,[[0,2]]],[986,-41,[[1,1],[2,1]]]],OB=[[318,-12,[[0,10],[1,5]]],[297,-26,[[0,10],[1,5],[3,5]]],[271,-40,[[0,15]]]];
+let lb=false;
+const mine=()=>[...S.orders.map(o=>[o.n,0,o.items,o.t]),...OR];
+const sm=(n,a,b,c)=>n%10===1&&n%100!==11?a:n%10>1&&n%10<5&&(n%100<10||n%100>20)?b:c;
+const note=t=>$('ln').textContent=t;
+const lk=()=>{
+ const {dl,okd,sh}=S,L=lb?OB:mine(),top=L[0],nw=!!top[3];
+ const age=nw?Math.round((new Date().setHours(0,0,0,0)-new Date(top[3]).setHours(0,0,0,0))/864e5):2;
+ const sg=nw?[['Приняли',0],['Обжарим',1],['Отправим',2],['У вас',3]]:[['Приняли',0],['Обжарили',1],['Везём',2],['У вас',3]];
+ $('lh').setAttribute('aria-pressed',!lb);$('lb').setAttribute('aria-pressed',lb);
+ const kg=dl.reduce((a,b)=>a+b,0),left=10-sh;
+ $('lg').innerHTML=lb?`<div class="dark"><div class="lt"><h2>Поставка ${day(7)}</h2><span class="mono">Всего ${kg} кг</span></div><ul class="dl">${C.map((c,i)=>`<li><span>${c[2]}</span><div class="st"><button type="button" data-q="${i}" data-d="-5" aria-label="${c[2]}: убрать 5 кг">−</button><output>${dl[i]} кг</output><button type="button" data-q="${i}" data-d="5" aria-label="${c[2]}: добавить 5 кг">+</button></div></li>`).join('')}</ul><div class="lt" style="align-items:center"><p style="flex:1 1 220px" role="status">${okd?'Подтверждено. Обжарим накануне и привезём.':'Проверьте количество и подтвердите. Изменить можно до '+day(5)+'.'}</p><button type="button" class="o" id="dok" ${kg?'':'disabled'}>${okd?'Изменить':'Подтвердить'}</button></div></div>
+<div class="ps"><h2>Документы</h2><ul class="dc" style="padding:18px 0 24px">${['Счёт на поставку '+day(7),'Накладная от '+day(-12),'Договор','Прайс с вашей скидкой'].map(t=>`<li><button type="button" data-doc="${t}">${t}<span class="mono">PDF</span></button></li>`).join('')}</ul><p>Вопрос по поставке? Позвоните: <a href="tel:+74996476734" style="font-weight:600;white-space:nowrap">+7 (499) 647-67-34</a></p></div>`
+ :`<div class="dark"><div class="lt"><h2>${age>2?'Уже у вас':age>1?'Уже в пути':'Готовим'}</h2><span class="mono">Заказ № ${top[0]}</span></div><ol class="sg">${sg.map(([t,n])=>`<li class="${n<=age?'f':''}">${t}<br>${nw?day(n,top[3]):day(n-2)}</li>`).join('')}</ol><ul class="dl" style="margin-bottom:0">${top[2].map(([i,n])=>`<li><span>${C[i][2]}</span><span class="mono">${n} кг</span></li>`).join('')}</ul></div>
+<div class="ps"><div class="lt"><h2>Пропуск</h2><span class="mono">№ 0001</span></div><div class="sq" role="img" aria-label="Закрыто смен: ${sh} из 10">${Array.from({length:10},(_,i)=>`<i class="${i<sh?'f':''}"></i>`).join('')}</div><p>${left?`Закрыто ${sh} из 10. Ещё ${left} ${sm(left,'заказ','заказа','заказов')}, и скидка останется с вами навсегда.`:'Десять смен закрыто. Скидка теперь ваша навсегда.'}</p></div>`;
+ $('lot').textContent=lb?'Прошлые поставки':'Мои заказы';
+ $('lol').innerHTML=L.map((o,k)=>`<li><span class="mono">№ ${o[0]}<br>${day(o[1],o[3])}</span><span>${o[2].map(([i,n])=>`${C[i][2]}, ${n} кг`).join('<br>')}</span><b>${lb?o[2].reduce((a,x)=>a+x[1],0)+' кг':rub(o[2].reduce((a,[i,n])=>a+n*C[i][3],0))}</b><button type="button" data-rep="${k}" aria-label="Повторить заказ № ${o[0]}">Повторить</button></li>`).join('')};
+$('lh').onclick=()=>location.hash='lk';$('lb').onclick=()=>location.hash='lk-opt';
+$('lk').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.q){S.dl[d.q]=Math.max(0,Math.min(500,S.dl[d.q]+ +d.d));S.okd=false;save();lk();$('lg').querySelector(`[data-q="${d.q}"][data-d="${d.d}"]`).focus()}
+ else if(b.id==='dok'){S.okd=!S.okd;save();lk();$('dok').focus()}
+ else if(d.doc){const t=b.lastElementChild;t.textContent='В демо без файла'}
+ else if(d.rep){if(lb){S.dl=[0,0,0,0];OB[d.rep][2].forEach(([i,n])=>S.dl[i]=n);S.okd=false;save();lk();note('Состав перенесён в поставку '+day(7)+'.');$('lg').scrollIntoView()}
+  else{S.cart=[0,0,0,0];mine()[d.rep][2].forEach(([i,n])=>S.cart[i]=n);cart()}}});
+
+let auto='';
+const go=()=>{const id=location.hash.slice(1),t=id&&$(id),o=/^opt/.test(id)&&!!t,l=/^lk/.test(id);$('home').hidden=o||l;$('opt').hidden=!o;$('lk').hidden=!l;if(l){if(id!=='lk-orders')lb=id==='lk-opt';note('');lk()}
+ document.title=l?'Zavod Coffee, кабинет (демо)':o?'Zavod Coffee, опт (демо)':'Zavod Coffee, демо сайта';
+ if(id==='opt-form'){const l=S.kg.map((v,i)=>v?C[i][2]+', '+v+' кг':'').filter(Boolean).join('\n');if(l&&($('fl').value===auto))$('fl').value=auto=l}
+ if(t&&id!=='home'&&id!=='opt'&&id!=='lk')t.scrollIntoView();else scrollTo({top:0,behavior:'instant'})};
+addEventListener('hashchange',go);draw();go();
+
+}
+</script>
+</body>
+</html>
