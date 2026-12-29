@@ -58,7 +58,7 @@ button,.btn{border:0;cursor:pointer;background:var(--k);color:#fff;font-weight:6
 <div class="or">
 <header class="top">
 <a href="#home" aria-label="Zavod Coffee, на главную"><img src="logo.png" alt=""></a>
-<nav class="mono"><a href="#catalog">Каталог</a><a href="#roast">Как жарим</a><a href="#opt">Опт</a><a href="#pass">Пропуск</a><a href="#lk">Кабинет</a></nav>
+<nav class="mono"><a href="#catalog">Каталог</a><a href="#roast">Как жарим</a><a href="#opt">Опт</a><a class="nm" href="#pass">Пропуск</a><a href="#rec">Рецепты</a><a href="#lk">Кабинет</a></nav>
 <button type="button" class="open">Корзина <span class="n" style="margin-left:8px">0</span></button>
 </header>
 <section class="hero">
@@ -140,6 +140,9 @@ button,.btn{border:0;cursor:pointer;background:var(--k);color:#fff;font-weight:6
 <section class="or off"><div class="offt"><div class="big">−30%</div>
 <div class="offr"><h3>На первый оптовый заказ</h3><div><p>Подберём зерно под вашу кофемашину, пришлём образцы и научим бариста с ним работать.</p><a class="btn" href="#opt">Посмотреть условия опта</a></div></div></div>
 <div class="offp"><img src="p-giesen.webp" alt="Пачка Zavod Coffee в руке на фоне ростера" width="893" height="1242" loading="lazy"></div></section>
+
+<section id="brewtease"><div><h2>Как заварить</h2><p>Скажите, какой у вас кофе, кофемолка и чем завариваете. Ассистент подберёт рецепт, а таймер проведёт по шагам.</p><div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="#rec-ai">Подобрать рецепт</a><a class="btn o" href="#rec">Все рецепты</a></div></div>
+<div class="qr"><img src="qr-0.svg" alt="QR-код: рецепт для Эспрессо №5" width="132" height="132"><p>Код с пачки сразу открывает рецепт для вашего сорта. Попробуйте навести камеру.</p></div></section>
 
 <section id="pass"><div><h2>Заводской<br>пропуск</h2><p id="ptxt" aria-live="polite">Каждый заказ закрывает смену. Закрыли десять смен, и скидка остаётся с вами навсегда.</p><div style="display:flex;flex-wrap:wrap;gap:10px"><button type="button" id="shift">Закрыть смену</button><a class="btn o" href="#lk">Мой кабинет</a></div></div>
 <div class="id mono"><div class="row"><span class="big">Zavod<br>coffee</span><span style="text-align:right">Закрыто смен<b id="pn"></b></span></div>
@@ -227,13 +230,63 @@ footer .mono{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 3
 <div class="or">
 <header class="top">
 <a href="#home" aria-label="Zavod Coffee, на главную"><img src="logo.png" alt=""></a>
-<nav class="mono"><a href="#catalog">Каталог</a><a href="#opt">Опт</a><a href="#lk-orders">Мои заказы</a></nav>
+<nav class="mono"><a href="#catalog">Каталог</a><a href="#rec">Рецепты</a><a href="#opt">Опт</a><a href="#lk-orders">Мои заказы</a></nav>
 <button type="button" class="open">Корзина <span class="n" style="margin-left:8px">0</span></button>
 </header>
 <section class="lh"><h1>Проходная</h1><div class="sw lw"><button type="button" id="lh">Для дома</button><button type="button" id="lb">Для бизнеса</button></div></section>
 </div>
 <section class="lg" id="lg"></section>
 <section class="lo" id="lk-orders"><h2 id="lot"></h2><ol id="lol"></ol><p class="nt" id="ln" role="status"></p></section>
+</main>
+
+<style>
+#rec h2{font-size:clamp(96px,11vw,168px)}
+.rk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:20px 48px;align-items:center;background:var(--s);border:2px solid var(--k);padding:22px 26px}#rec>.or{padding-bottom:clamp(28px,3vw,44px)}
+.rk .big{font-size:92px}.bar{height:16px;border:2px solid var(--k);margin:10px 0 14px}.bar i{display:block;height:100%;background:var(--k)}
+.rk ul{display:flex;flex-wrap:wrap;gap:6px 26px}.rk li::before{content:"";display:inline-block;width:12px;height:12px;border:2px solid var(--k);margin-right:9px}.rk li.f::before{background:var(--o)}
+#rec-ai,#rec-list,#rdet{padding-block:var(--py)}
+.ai{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px clamp(28px,4vw,64px);padding-top:28px;align-items:start}
+.ai form{display:grid;gap:16px}.fld{display:grid;gap:6px;font-weight:600}
+#rec select,#rec input,#rec textarea{border:2px solid var(--k);min-height:52px;padding:12px 14px;width:100%;background:#fff;color:var(--k);font-weight:400;resize:vertical}
+.qr{display:flex;gap:18px;align-items:center;background:#fff;color:var(--k);padding:16px}.qr img{width:132px;height:132px;flex:none}
+.brew{background:#fff;color:var(--k);padding:clamp(20px,2.6vw,36px)}.brew h3{font-size:clamp(24px,2.4vw,34px)}
+.pr{display:grid;grid-template-columns:repeat(4,auto);gap:14px 20px;border-block:2px solid var(--k);padding:16px 0;margin:18px 0 6px}.pr dt{font-size:14px}.pr dd{margin:0;font-weight:600;font-size:clamp(19px,1.7vw,24px);line-height:1.2}
+.brew ol li{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:11px 8px;border-bottom:1px solid var(--s)}.brew ol li.on{background:var(--o)}
+.tips{padding-top:14px;display:grid;gap:6px;font-weight:500}.act{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-top:20px}.act output{font-size:30px;font-weight:600;min-width:86px}
+.brew .gh,.chips button{background:none;color:var(--k);border:2px solid var(--k)}.chips{display:flex;flex-wrap:wrap;gap:8px;padding:26px 0 22px}.chips button[aria-pressed=true]{background:var(--k);color:#fff}
+.sv{display:flex;gap:10px;flex-wrap:wrap;padding-top:18px}.sv input{flex:1 1 220px}
+.rl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--k);border:2px solid var(--k)}
+.rl a{background:#fff;padding:22px;text-decoration:none;display:flex;flex-direction:column;gap:10px;transition:background .2s}.rl a:hover{background:var(--o)}.rl .big{font-size:84px}.rl .mono{font-size:14px}.rl a>:last-child{margin-top:auto;border-top:2px solid var(--k);padding-top:12px}
+.dt{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px clamp(28px,4vw,64px);padding-top:26px;align-items:start}
+.cm li{border-top:2px solid var(--k);padding:14px 0;overflow-wrap:anywhere}.cm b{font-weight:600}.dt form{display:grid;gap:12px;padding-top:8px}
+#brewtease{background:#fff;padding-block:var(--py);display:flex;flex-wrap:wrap;align-items:center;gap:36px clamp(40px,6vw,96px)}#brewtease>div:first-child{flex:1 1 340px}#brewtease p{font-size:20px;max-width:520px;margin:18px 0 24px}#brewtease .qr{flex:0 1 460px;background:var(--o);padding:24px}#brewtease .qr p{margin:0;font-weight:600}
+@media(max-width:1000px){.ai,.dt{grid-template-columns:minmax(0,1fr)}.rl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.rk{grid-template-columns:minmax(0,1fr)}.rl{grid-template-columns:minmax(0,1fr)}.pr{grid-template-columns:repeat(2,minmax(0,1fr))}#rec .lh{padding-bottom:16px}}
+</style>
+<main id="rec" hidden>
+<div class="or">
+<header class="top">
+<a href="#home" aria-label="Zavod Coffee, на главную"><img src="logo.png" alt=""></a>
+<nav class="mono"><a href="#catalog">Каталог</a><a href="#rec-ai">Ассистент</a><a href="#rec-list">Рецепты</a><a href="#lk">Кабинет</a></nav>
+<button type="button" class="open">Корзина <span class="n" style="margin-left:8px">0</span></button>
+</header>
+<section class="lh"><h1>Рецепты</h1></section>
+<section><div class="rk" id="rk"></div></section>
+</div>
+<div id="rmain">
+<section id="rec-ai" class="dark"><h2>Мастер смены</h2>
+<p style="max-width:620px;font-size:20px;padding-top:14px">Расскажите, что стоит на кухне, и ассистент подберёт рецепт. В демо он считает по готовым правилам, в рабочей версии подключим AI, которому можно писать своими словами.</p>
+<div class="ai"><form id="af">
+<label class="fld" for="ac">Кофе<select id="ac"></select></label>
+<label class="fld" for="am">Чем завариваете<select id="am"></select></label>
+<label class="fld" for="ag">Кофемолка<select id="ag"><option value="hand">Ручная</option><option value="burr">Электрическая с жерновами</option><option value="blade">Ножевая</option><option value="none">Нет, покупаю молотый</option></select></label>
+<label class="fld" for="ap">Порций<select id="ap"><option value="1">Одна</option><option value="2">Две</option></select></label>
+<label class="fld" for="at">Как было в прошлый раз<select id="at"><option value="">Ещё не было</option><option value="sour">Кислило</option><option value="bitter">Горчило</option><option value="weak">Было водянисто</option></select></label>
+<div class="qr"><img id="aq" alt=""><div><strong id="aqt"></strong><p style="font-size:15px;margin-top:4px">Такой код будет на пачке. Наведите камеру, и ассистент откроется уже с этим сортом.</p></div></div>
+</form><div class="brew" id="ab"></div></div></section>
+<section id="rec-list"><h2>Что варим</h2><div class="chips" id="rc"></div><div class="rl" id="rl"></div></section>
+</div>
+<section id="rdet" hidden></section>
 </main>
 
 <footer class="dark"><div class="big">Fine coffee production</div>
@@ -340,7 +393,7 @@ const lk=()=>{
  $('lg').innerHTML=lb?`<div class="dark"><div class="lt"><h2>Поставка ${day(7)}</h2><span class="mono">Всего ${kg} кг</span></div><ul class="dl">${C.map((c,i)=>`<li><span>${c[2]}</span><div class="st"><button type="button" data-q="${i}" data-d="-5" aria-label="${c[2]}: убрать 5 кг">−</button><output>${dl[i]} кг</output><button type="button" data-q="${i}" data-d="5" aria-label="${c[2]}: добавить 5 кг">+</button></div></li>`).join('')}</ul><div class="lt" style="align-items:center"><p style="flex:1 1 220px" role="status">${okd?'Подтверждено. Обжарим накануне и привезём.':'Проверьте количество и подтвердите. Изменить можно до '+day(5)+'.'}</p><button type="button" class="o" id="dok" ${kg?'':'disabled'}>${okd?'Изменить':'Подтвердить'}</button></div></div>
 <div class="ps"><h2>Документы</h2><ul class="dc" style="padding:18px 0 24px">${['Счёт на поставку '+day(7),'Накладная от '+day(-12),'Договор','Прайс с вашей скидкой'].map(t=>`<li><button type="button" data-doc="${t}">${t}<span class="mono">PDF</span></button></li>`).join('')}</ul><p>Вопрос по поставке? Позвоните: <a href="tel:+74996476734" style="font-weight:600;white-space:nowrap">+7 (499) 647-67-34</a></p></div>`
  :`<div class="dark"><div class="lt"><h2>${age>2?'Уже у вас':age>1?'Уже в пути':'Готовим'}</h2><span class="mono">Заказ № ${top[0]}</span></div><ol class="sg">${sg.map(([t,n])=>`<li class="${n<=age?'f':''}">${t}<br>${nw?day(n,top[3]):day(n-2)}</li>`).join('')}</ol><ul class="dl" style="margin-bottom:0">${top[2].map(([i,n])=>`<li><span>${C[i][2]}</span><span class="mono">${n} кг</span></li>`).join('')}</ul></div>
-<div class="ps"><div class="lt"><h2>Пропуск</h2><span class="mono">№ 0001</span></div><div class="sq" role="img" aria-label="Закрыто смен: ${sh} из 10">${Array.from({length:10},(_,i)=>`<i class="${i<sh?'f':''}"></i>`).join('')}</div><p>${left?`Закрыто ${sh} из 10. Ещё ${left} ${sm(left,'заказ','заказа','заказов')}, и скидка останется с вами навсегда.`:'Десять смен закрыто. Скидка теперь ваша навсегда.'}</p></div>`;
+<div class="ps"><div class="lt"><h2>Пропуск</h2><span class="mono">№ 0001</span></div><div class="sq" role="img" aria-label="Закрыто смен: ${sh} из 10">${Array.from({length:10},(_,i)=>`<i class="${i<sh?'f':''}"></i>`).join('')}</div><p>${left?`Закрыто ${sh} из 10. Ещё ${left} ${sm(left,'заказ','заказа','заказов')}, и скидка останется с вами навсегда.`:'Десять смен закрыто. Скидка теперь ваша навсегда.'}</p><p style="margin-top:12px"><a href="#rec">Рецепты: ${lvl(xp())} разряд</a></p></div>`;
  $('lot').textContent=lb?'Прошлые поставки':'Мои заказы';
  $('lol').innerHTML=L.map((o,k)=>`<li><span class="mono">№ ${o[0]}<br>${day(o[1],o[3])}</span><span>${o[2].map(([i,n])=>`${C[i][2]}, ${n} кг`).join('<br>')}</span><b>${lb?o[2].reduce((a,x)=>a+x[1],0)+' кг':rub(o[2].reduce((a,[i,n])=>a+n*C[i][3],0))}</b><button type="button" data-rep="${k}" aria-label="Повторить заказ № ${o[0]}">Повторить</button></li>`).join('')};
 $('lh').onclick=()=>location.hash='lk';$('lb').onclick=()=>location.hash='lk-opt';
@@ -351,11 +404,77 @@ $('lk').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)re
  else if(d.rep){if(lb){S.dl=[0,0,0,0];OB[d.rep][2].forEach(([i,n])=>S.dl[i]=n);S.okd=false;save();lk();note('Состав перенесён в поставку '+day(7)+'.');$('lg').scrollIntoView()}
   else{S.cart=[0,0,0,0];mine()[d.rep][2].forEach(([i,n])=>S.cart[i]=n);cart()}}});
 
+// Рецепты, ассистент, обсуждение и разряды
+S.brew=S.brew||[];S.com=S.com||{};S.own=S.own||[];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+// d — кофе на порцию (г), w — вода или выход (г), c — температура, t — время (сек)
+const M={v60:{n:'Воронка',d:15,w:250,c:93,g:'средний',t:165},esp:{n:'Эспрессо',d:18,w:36,c:93,g:'мелкий',t:28},french:{n:'Френч-пресс',d:18,w:300,c:94,g:'крупный',t:240},aero:{n:'Аэропресс',d:15,w:220,c:90,g:'средне-мелкий',t:120},cezve:{n:'Турка',d:10,w:100,c:0,g:'очень мелкий',t:180}};
+const R=[{id:1,title:'Эспрессо на каждый день',note:'Базовая настройка для фирменной смеси. От неё удобно отталкиваться и крутить помол.',c:0,m:'esp',p:1},
+{id:2,title:'Кения в воронке',note:'Самый наглядный способ услышать кислотность этого сорта.',c:3,m:'v60',p:1},
+{id:3,title:'Ленивая Бразилия',note:'Залили, подождали, выпили. Для утра, когда не до весов.',c:1,m:'french',p:1},
+{id:4,title:'Гондурас в дорогу',note:'Аэропресс помещается в рюкзак, а чашка выходит сладкой и чистой.',c:2,m:'aero',p:1},
+{id:5,title:'Турка без горечи',note:'Главное здесь не торопиться и не дать кофе закипеть.',c:0,m:'cezve',p:1},
+{id:6,title:'Воронка на двоих',note:'Одна заварка на две чашки. Лейте медленно.',c:2,m:'v60',p:2}];
+const SEED={1:[['Олег','Помолол чуть мельче, стало плотнее. Под молоко самое то.'],['Марина','А на какой минуте вы меняете помол, если льётся быстро?']],2:[['Аня','С 93 градусами вышло ярко, с 90 уже спокойнее.']],3:[['Денис','Снимаю пену ложкой перед тем как опустить поршень, осадка меньше.']],5:[['Ира','Начинаю с холодной воды и самого маленького огня.']]};
+const calc=r=>{const m=M[r.m],two=r.p>1,rep=r.m==='esp'||r.m==='aero',k=two&&!rep?2:1;
+ let d=m.d*k,w=m.w*k,c=m.c,g=m.g,t=m.t,tips=[];
+ if(two&&r.m==='v60')t=210;
+ if(c&&r.m!=='esp'&&r.c!==3)c-=1;
+ if(r.t==='sour'){if(c)c+=2;if(r.m==='cezve')tips.push('Кислило: варите на самом маленьком огне, чтобы кофе успел раскрыться.');else{g+=', чуть мельче';tips.push('Кислило: берём помол мельче и воду горячее.')}if(r.m==='esp')t=31;if(r.m==='french')t=300}
+ if(r.t==='bitter'){if(c)c-=3;if(r.m==='cezve')tips.push('Горчило: снимайте раньше, как только поднялась пенка.');else{g+=', чуть крупнее';tips.push('Горчило: берём помол крупнее и воду прохладнее.')}if(r.m==='esp')t=25;if(r.m==='french')t=210}
+ if(r.t==='weak'){d=Math.round(d*1.12);tips.push('Было водянисто: добавляем кофе, воду не меняем.')}
+ if(r.g==='blade')tips.push(r.m==='esp'?'Ножевая кофемолка не даст ровный мелкий помол. Для эспрессо лучше взять молотый.':'Ножевой кофемолкой мелите короткими импульсами и встряхивайте.');
+ if(r.g==='none')tips.push('Берите молотый кофе, помол: '+m.g+'.');
+ if(r.g==='hand'&&r.m==='esp')tips.push('Не каждая ручная кофемолка мелет под эспрессо. Если льётся слишком быстро, дело в ней.');
+ if(r.c===3&&r.m==='esp')tips.push('Кения обжарена под фильтр, в эспрессо она будет заметно кислее.');
+ if(two&&rep)tips.push('Рецепт на одну порцию, для второй повторите.');
+ const st={v60:[[0,`Смочите кофе, влейте ${w*.2} мл`],[40,`Долейте до ${w*.6} мл`],[Math.round(t/10)*5,`Долейте до ${w} мл`],[t,'Вода прошла, готово']],
+ esp:[[0,`Включите пролив, ${d} г в корзине`],[t,`Остановите на ${w} г в чашке`]],
+ french:[[0,`Залейте ${w} мл и размешайте`],[t-20,'Снимите пену и медленно опустите поршень'],[t,'Сразу разлейте по чашкам']],
+ aero:[[0,`Залейте ${w} мл и размешайте`],[t-30,'Плавно давите поршень 30 секунд'],[t,'Готово']],
+ cezve:[[0,`Кофе и ${w} мл холодной воды на маленький огонь`],[t-30,'Следите за пенкой, не кипятите'],[t,'Пенка поднялась, снимайте']]}[r.m];
+ return{d,w,c,g,t,tips,st}};
+const key=r=>r.id?'r'+r.id:`a${r.c}-${r.m}`;
+const all=()=>[...S.own,...R],coms=id=>[...(SEED[id]||[]),...(S.com[id]||[]).map(x=>['Вы',x])];
+const LV=[0,15,40,80,140,220],xp=()=>S.brew.length*10+Object.values(S.com).filter(a=>a.length).length*5+S.own.length*20,lvl=x=>LV.filter(v=>x>=v).length;
+const rank=()=>{const x=xp(),l=lvl(x),nx=LV[l],a=LV[l-1];
+ $('rk').innerHTML=`<div><div class="big">${l} разряд</div><span class="mono">Опыт: ${x}</span></div><div><strong>${nx?`До ${l+1} разряда осталось ${nx-x}`:'Высший разряд. Мастер смены теперь вы.'}</strong><div class="bar"><i style="width:${nx?(x-a)/(nx-a)*100:100}%"></i></div><ul><li class="${S.brew.length?'f':''}">Заварить по рецепту, +10</li><li class="${Object.values(S.com).some(a=>a.length)?'f':''}">Обсудить рецепт, +5</li><li class="${S.own.length?'f':''}">Сохранить свой, +20</li></ul></div>`};
+const brewHTML=r=>{const b=calc(r),done=S.brew.includes(key(r));
+ return`<h3>${C[r.c][2]}, ${M[r.m].n.toLowerCase()}</h3><dl class="pr">${[['Кофе',b.d+' г'],[r.m==='esp'?'В чашке':'Вода',b.w+(r.m==='esp'?' г':' мл')],['Температура',b.c?b.c+' °C':'с холодной'],['Время',mmss(b.t)]].map(([a,v])=>`<div><dt>${a}</dt><dd>${v}</dd></div>`).join('')}</dl><p style="padding:8px 0"><strong>Помол:</strong> ${b.g}</p><ol>${b.st.map(([t,x])=>`<li data-at="${t}"><span class="mono">${mmss(t)}</span><span>${x}</span></li>`).join('')}</ol>${b.tips.length?`<div class="tips">${b.tips.map(t=>`<p>${t}</p>`).join('')}</div>`:''}<div class="act"><output class="mono" aria-live="off">0:00</output><button type="button" class="o" data-tm="${b.t}">Запустить таймер</button><button type="button" class="gh" data-done="${key(r)}" ${done?'disabled':''}>${done?'Заварено':'Кофе готов, +10'}</button></div>`};
+let tick=0;const stop=()=>{clearInterval(tick);tick=0};
+const timer=b=>{const box=b.closest('.brew'),o=box.querySelector('output'),li=[...box.querySelectorAll('ol li')],end=+b.dataset.tm;
+ const reset=()=>{stop();b.textContent='Запустить таймер';li.forEach(l=>l.classList.remove('on'))};
+ if(tick){reset();o.textContent='0:00';return}
+ const t0=Date.now();b.textContent='Остановить';
+ const f=()=>{const s=Math.min(end,Math.floor((Date.now()-t0)/1000));o.textContent=mmss(s);const cur=li.filter(l=>+l.dataset.at<=s).pop();li.forEach(l=>l.classList.toggle('on',l===cur));if(s>=end){stop();b.textContent='Ещё раз'}};
+ f();tick=setInterval(f,250)};
+$('ac').innerHTML=C.map((c,i)=>`<option value="${i}">${c[2]}</option>`).join('');$('am').innerHTML=Object.entries(M).map(([k,m])=>`<option value="${k}">${m.n}</option>`).join('');
+const ask=()=>({c:+$('ac').value,m:$('am').value,g:$('ag').value,p:+$('ap').value,t:$('at').value});
+const ai=()=>{stop();const r=ask();$('ab').innerHTML=brewHTML(r)+`<form class="sv" id="sv"><input id="svn" maxlength="60" aria-label="Название рецепта" placeholder="Назовите свой рецепт"><button type="submit">Сохранить, +20</button></form>`;$('aq').src=`qr-${r.c}.svg`;$('aq').alt='QR-код: '+C[r.c][2];$('aqt').textContent=C[r.c][2]};
+$('af').onchange=ai;$('af').onsubmit=e=>e.preventDefault();
+let flt='';
+const list=()=>{$('rc').innerHTML=[['','Все'],...Object.entries(M).map(([k,m])=>[k,m.n])].map(([k,n])=>`<button type="button" data-flt="${k}" aria-pressed="${k===flt}">${n}</button>`).join('');
+ $('rl').innerHTML=all().filter(r=>!flt||r.m===flt).map(r=>{const b=calc(r),n=coms(r.id).length;return`<a href="#rec-${r.id}"><span class="big">${M[r.m].n}</span><h3>${esc(r.title)}</h3><span>${C[r.c][2]}</span><span class="mono">${b.d} г, ${b.w} ${r.m==='esp'?'г в чашке':'мл'}, ${mmss(b.t)}</span><span class="mono">${r.id>100?'Ваш рецепт':'Рецепт завода'}${n?`, ${n} ${sm(n,'сообщение','сообщения','сообщений')}`:''}${S.brew.includes(key(r))?', заварено':''}</span></a>`}).join('')};
+let cur=null;
+const det=()=>{const r=cur,cs=coms(r.id);
+ $('rdet').innerHTML=`<a href="#rec-list">Все рецепты</a><h2 style="padding-top:14px;overflow-wrap:anywhere">${esc(r.title)}</h2>${r.note?`<p style="font-size:20px;max-width:620px;padding-top:12px">${esc(r.note)}</p>`:''}<div class="dt"><div class="brew">${brewHTML(r)}</div><div><h3>Обсуждение</h3>${SEED[r.id]?'<p style="padding:6px 0 14px">Первые сообщения написаны для примера.</p>':'<p style="padding:6px 0 14px">Пока тихо. Расскажите, что получилось у вас.</p>'}<ul class="cm">${cs.map(([n,x])=>`<li><b>${n}</b><p>${esc(x)}</p></li>`).join('')}</ul><form id="cof"><label class="fld" for="cot">Ваше сообщение<textarea id="cot" rows="3" maxlength="600" required></textarea></label><button type="submit">Отправить${(S.com[r.id]||[]).length?'':', +5'}</button><p style="font-size:15px">В демо сообщение увидите только вы, в этом браузере.</p></form>${r.id>100?'<button type="button" data-del style="margin-top:20px">Удалить рецепт</button>':''}</div></div>`};
+$('rec').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.tm)timer(b);
+ else if(d.done){if(!S.brew.includes(d.done))S.brew.push(d.done);save();b.textContent='Заварено';b.disabled=true;rank();list()}
+ else if('flt' in d){flt=d.flt;list();$('rc').querySelector(`[data-flt="${flt}"]`).focus()}
+ else if('del' in d){S.own=S.own.filter(r=>r.id!==cur.id);delete S.com[cur.id];S.brew=S.brew.filter(k=>k!==key(cur));save();location.hash='rec-list'}});
+$('rec').addEventListener('submit',e=>{e.preventDefault();
+ if(e.target.id==='sv'){const n=$('svn').value.trim();if(!n){$('svn').focus();return}const id=Math.max(100,...S.own.map(r=>r.id))+1;S.own.unshift({id,title:n,...ask()});save();location.hash='rec-'+id}
+ else if(e.target.id==='cof'){const x=$('cot').value.trim();if(!x)return;(S.com[cur.id]=S.com[cur.id]||[]).push(x);save();stop();det();rank();$('cot').focus()}});
+const recipes=id=>{stop();const q=/^qr-([0-3])$/.exec(id);if(q){$('ac').value=q[1];$('am').value=q[1]==='3'?'v60':'esp'}
+ cur=all().find(r=>'rec-'+r.id===id)||null;$('rmain').hidden=!!cur;$('rdet').hidden=!cur;rank();if(cur)det();else{ai();list()}
+ return cur?$('rdet'):q?$('rec-ai'):null};
+
 let auto='';
-const go=()=>{const id=location.hash.slice(1),t=id&&$(id),o=/^opt/.test(id)&&!!t,l=/^lk/.test(id);$('home').hidden=o||l;$('opt').hidden=!o;$('lk').hidden=!l;if(l){if(id!=='lk-orders')lb=id==='lk-opt';note('');lk()}
- document.title=l?'Zavod Coffee, кабинет (демо)':o?'Zavod Coffee, опт (демо)':'Zavod Coffee, демо сайта';
+const go=()=>{const id=location.hash.slice(1),t=id&&$(id),o=/^opt/.test(id)&&!!t,l=/^lk/.test(id),c=/^(rec|qr-[0-3]$)/.test(id);$('home').hidden=o||l||c;$('rec').hidden=!c;const rt=c?recipes(id):(stop(),null);$('opt').hidden=!o;$('lk').hidden=!l;if(l){if(id!=='lk-orders')lb=id==='lk-opt';note('');lk()}
+ document.title=c?'Zavod Coffee, рецепты (демо)':l?'Zavod Coffee, кабинет (демо)':o?'Zavod Coffee, опт (демо)':'Zavod Coffee, демо сайта';
  if(id==='opt-form'){const l=S.kg.map((v,i)=>v?C[i][2]+', '+v+' кг':'').filter(Boolean).join('\n');if(l&&($('fl').value===auto))$('fl').value=auto=l}
- if(t&&id!=='home'&&id!=='opt'&&id!=='lk')t.scrollIntoView();else scrollTo({top:0,behavior:'instant'})};
+ if(rt)rt.scrollIntoView();else if(t&&id!=='rec'&&id!=='home'&&id!=='opt'&&id!=='lk')t.scrollIntoView();else scrollTo({top:0,behavior:'instant'})};
 addEventListener('hashchange',go);draw();go();
 
 }
