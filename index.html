@@ -105,7 +105,7 @@ button,.btn{border:0;cursor:pointer;background:var(--k);color:#fff;font-weight:6
 .duo{display:flex;flex-wrap:wrap;align-items:flex-end;gap:20px clamp(28px,5vw,80px);padding-bottom:36px}
 .duo h2{font-size:clamp(140px,21vw,300px);flex:999 1 min-content}.duo p{flex:1 1 290px;max-width:440px;font-size:20px;line-height:1.45}
 .wall{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.wall figure{margin:0;position:relative;aspect-ratio:4/5;overflow:hidden}.wall .xl{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
-.wall img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.wall figcaption{position:absolute;left:0;bottom:0;background:var(--k);color:#fff;padding:7px 12px}
+.wall img,.wall video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.wall video{object-position:58% 50%}#pvb{position:absolute;right:0;top:0;width:48px;min-height:48px;padding:0;font-size:15px}.wall figcaption{position:absolute;left:0;bottom:0;background:var(--k);color:#fff;padding:7px 12px}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 40px;padding-top:36px}.three h3{font-size:24px;margin-bottom:6px}.three p{color:#C9CAC3}
 .off{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);column-gap:clamp(28px,4vw,64px);padding-block:0;padding-right:0}
 .offt{padding-block:clamp(28px,3vw,48px) clamp(36px,4vw,60px);align-self:center}.off .big{font-size:44vw;color:#fff;line-height:.98;margin-left:-.02em;white-space:nowrap}
@@ -125,7 +125,7 @@ button,.btn{border:0;cursor:pointer;background:var(--k);color:#fff;font-weight:6
 <div class="duo"><h2><span class="w">Заходите&nbsp;</span><span class="w" style="color:var(--o)">в&nbsp;цех</span></h2>
 <p>Производство в Москве, и нам есть что показать: ростеры, фасовку и людей, которые отвечают за вкус вашей чашки.</p></div>
 <div class="wall" tabindex="0" role="group" aria-label="Фотографии из цеха">
-<figure class="xl"><img src="p-pour.webp" alt="Обжаренное зерно сыплется из ростера в охладитель" width="893" height="1242" loading="lazy"><figcaption class="mono">Зерно выходит из ростера</figcaption></figure>
+<figure class="xl"><video id="pv" src="pour.mp4" poster="pour.jpg" muted loop playsinline preload="none" width="854" height="480" aria-label="Обжаренное зерно сыплется из ростера в охладитель"></video><button type="button" id="pvb" aria-label="Включить видео"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="currentColor"><path d="M4 2l12 7-12 7z"/></svg></button><figcaption class="mono">Зерно выходит из ростера</figcaption></figure>
 <figure><img src="p-green.webp" alt="Совок с зелёным зерном над мешком" width="893" height="1242" loading="lazy"><figcaption class="mono">Зелёное зерно</figcaption></figure>
 <figure><img src="p-roaster.webp" style="object-position:top" alt="Ростер под вывеской «Цех обжарки»" width="893" height="1242" loading="lazy"><figcaption class="mono">Цех обжарки</figcaption></figure>
 <figure><img src="p-cup.webp" alt="Горячая вода льётся в чашку с молотым кофе" width="893" height="1242" loading="lazy"><figcaption class="mono">Каппинг</figcaption></figure>
@@ -471,6 +471,12 @@ $('rec').addEventListener('submit',e=>{e.preventDefault();
 const recipes=id=>{stop();const q=/^qr-([0-3])$/.exec(id);if(q){$('ac').value=q[1];$('am').value=q[1]==='3'?'v60':'esp'}
  cur=all().find(r=>'rec-'+r.id===id)||null;$('rmain').hidden=!!cur;$('rdet').hidden=!cur;rank();if(cur)det();else{ai();list()}
  return cur?$('rdet'):q?$('rec-ai'):null};
+
+// Видео из цеха: играет только на экране, уважает паузу и «меньше движения»
+{const v=$('pv'),b=$('pvb');let off=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const ui=()=>{b.querySelector('path').setAttribute('d',v.paused?'M4 2l12 7-12 7z':'M3 2h4v14H3zM11 2h4v14h-4z');b.setAttribute('aria-label',v.paused?'Включить видео':'Остановить видео')};
+v.onplay=v.onpause=ui;b.onclick=()=>{off=!v.paused;off?v.pause():v.play().catch(ui)};
+new IntersectionObserver(([e])=>{e.isIntersecting?off||v.play().catch(ui):v.pause()},{threshold:.2}).observe(v)}
 
 let auto='';
 const go=()=>{const id=location.hash.slice(1),t=id&&$(id),o=/^opt/.test(id)&&!!t,l=/^lk/.test(id),c=/^(rec|qr-[0-3]$)/.test(id);$('home').hidden=o||l||c;$('rec').hidden=!c;const rt=c?recipes(id):(stop(),null);$('opt').hidden=!o;$('lk').hidden=!l;if(l){if(id!=='lk-orders')lb=id==='lk-opt';note('');lk()}
